@@ -1,0 +1,141 @@
+library(Seurat)
+library(tidyverse)
+
+
+#set working directory 
+solote_matrix_53 <- ReadMtx("53matrix.mtx.gz","53barcodes.tsv.gz","53features.tsv.gz",feature.column=1)
+solote_seuratobj_53 <- CreateSeuratObject(count=solote_matrix_53,min.cells=3, min.features=200,project="SoloTE")
+
+solote_matrix_48 <- ReadMtx("48matrix.mtx.gz","48barcodes.tsv.gz","48features.tsv.gz",feature.column=1)
+solote_seuratobj_48 <- CreateSeuratObject(count=solote_matrix_48,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_49 <- ReadMtx("49matrix.mtx.gz","49barcodes.tsv.gz","49features.tsv.gz",feature.column=1)
+solote_seuratobj_49 <- CreateSeuratObject(count=solote_matrix_49,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_50 <- ReadMtx("50matrix.mtx.gz","50barcodes.tsv.gz","50features.tsv.gz",feature.column=1)
+solote_seuratobj_50 <- CreateSeuratObject(count=solote_matrix_50,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_52 <- ReadMtx("52matrix.mtx.gz","52barcodes.tsv.gz","52features.tsv.gz",feature.column=1)
+solote_seuratobj_52 <- CreateSeuratObject(count=solote_matrix_52,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_54 <- ReadMtx("54matrix.mtx.gz","54barcodes.tsv.gz","54features.tsv.gz",feature.column=1)
+solote_seuratobj_54 <- CreateSeuratObject(count=solote_matrix_54,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_55 <- ReadMtx("55matrix.mtx.gz","55barcodes.tsv.gz","55features.tsv.gz",feature.column=1)
+solote_seuratobj_55 <- CreateSeuratObject(count=solote_matrix_55,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_56 <- ReadMtx("56matrix.mtx.gz","56barcodes.tsv.gz","56features.tsv.gz",feature.column=1)
+solote_seuratobj_56 <- CreateSeuratObject(count=solote_matrix_56,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_57 <- ReadMtx("57matrix.mtx.gz","57barcodes.tsv.gz","57features.tsv.gz",feature.column=1)
+solote_seuratobj_57 <- CreateSeuratObject(count=solote_matrix_57,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_58 <- ReadMtx("58matrix.mtx.gz","58barcodes.tsv.gz","58features.tsv.gz",feature.column=1)
+solote_seuratobj_58 <- CreateSeuratObject(count=solote_matrix_58,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_59 <- ReadMtx("59matrix.mtx.gz","59barcodes.tsv.gz","59features.tsv.gz",feature.column=1)
+solote_seuratobj_59 <- CreateSeuratObject(count=solote_matrix_59,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_60 <- ReadMtx("60matrix.mtx.gz","60barcodes.tsv.gz","60features.tsv.gz",feature.column=1)
+solote_seuratobj_60 <- CreateSeuratObject(count=solote_matrix_60,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_61 <- ReadMtx("61matrix.mtx.gz","61barcodes.tsv.gz","61features.tsv.gz",feature.column=1)
+solote_seuratobj_61 <- CreateSeuratObject(count=solote_matrix_61,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_62 <- ReadMtx("62matrix.mtx.gz","62barcodes.tsv.gz","62features.tsv.gz",feature.column=1)
+solote_seuratobj_62 <- CreateSeuratObject(count=solote_matrix_62,min.cells=3,min.features=200,project="SoloTE")
+
+solote_matrix_63 <- ReadMtx("63matrix.mtx.gz","63barcodes.tsv.gz","63features.tsv.gz",feature.column=1)
+solote_seuratobj_63 <- CreateSeuratObject(count=solote_matrix_63,min.cells=3,min.features=200,project="SoloTE")
+
+#map VLnPlot 
+VlnPlot(object = solote_seuratobj_48, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_49, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_50, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_52, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_53, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_54, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_55, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_56, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_57, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_58, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_59, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+
+#ID60-63 have few cells (Check SoloTE terminal)
+VlnPlot(object = solote_seuratobj_60, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_61, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_62, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+VlnPlot(object = solote_seuratobj_63, features = c("nFeature_RNA", "nCount_RNA"), ncol = 2)
+
+#integration combine 
+seurat.list <- list(solote_seuratobj_59, solote_seuratobj_58, solote_seuratobj_57, solote_seuratobj_56, solote_seuratobj_55, solote_seuratobj_54, solote_seuratobj_53, solote_seuratobj_52, solote_seuratobj_50, solote_seuratobj_49, solote_seuratobj_48)
+
+#SCT Seurat List/Normalize
+seurat.list <- lapply(seurat.list, FUN = SCTransform, method = "glmGamPoi")
+
+#select integration features
+features <- SelectIntegrationFeatures(object.list = seurat.list, nfeatures = 3000)
+
+seurat.list <- lapply(seurat.list, function(x) {
+  x <- GetResidual(x, features = features)
+  return(x)
+})
+
+# Filter features down to those that actually appear in scale.data for all objects
+common.features <- Reduce(intersect, lapply(seurat.list, function(x) rownames(x[["SCT"]]@scale.data)))
+features <- intersect(features, common.features)
+grep("SoloTE", common.features, value = TRUE)
+
+# 3. Prep for SCT integration
+seurat.list <- PrepSCTIntegration(object.list = seurat.list, anchor.features = features)
+
+#run PCA
+seurat.list <- lapply(seurat.list, FUN = RunPCA, features = features, verbose = F)
+
+#find integration anchors 
+anchors <- FindIntegrationAnchors(object.list = seurat.list, normalization.method = "SCT", anchor.features = features, dims = 1:35, reduction = "rpca", k.anchor = 10)
+
+#combine integrate data
+combined <- IntegrateData(anchorset = anchors, normalization.method = "SCT", dims = 1:35, k.weight = 30)
+
+#Set the default assay to the integrated (batch-corrected) data
+DefaultAssay(combined) <- "integrated"
+
+#scale data 
+#combined <- ScaleData(combined)
+
+#run PCA on highly variable genes 
+combined <- RunPCA(combined, npcs = 50)
+
+#approximate amount of variance encoded by each PC
+ElbowPlot(object = combined, ndims = 80)
+
+#run UMAP 
+combined <- RunUMAP(combined, reduction = "pca", dims = 1:30, min.dist = 0.3, spread = 1, seed.use = 500, n.neighbors = 10) 
+
+#find neighbors
+combined <- FindNeighbors(combined, reduction = "pca", dims = 1:30)
+
+#find clusters
+combined <- FindClusters(combined, resolution = 1)
+
+#run UMAP 
+#combined <- RunUMAP(combined, dims = 1:20) 
+
+#run Dim Plot
+DimPlot(combined, reduction = "umap", label = TRUE)
+
+#TE markers 
+TE.markers <- FindAllMarkers(combined, only.pos = T, min.pct = 0.25, logfc.threshold = 0.25)
+Top.markers <- TE.markers %>% group_by(cluster) %>% top_n(n=20)
+
+#Switch to SCT assay to plot TE expression
+DefaultAssay(combined) <- "SCT"
+
+FeaturePlot(
+  combined,
+  features = "SoloTE-hAT-Ac",
+  cols = c("gray", "blue"), min.cutoff = 0
+)
+
+saveRDS(SRR_53, file = "SRR_53_final_analysis.rds")
